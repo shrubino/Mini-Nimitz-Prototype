@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://c0x3symjsowtu"]
+
+[ext_resource type="Shader" uid="uid://cn2ehkxaiwwho" path="res://Scenes/Shaders/CAMERA_LENS.gdshader" id="1_22jam"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_08r7g"]
+shader = ExtResource("1_22jam")
+shader_parameter/aspect = 1.0
+shader_parameter/distortion = 1.0
+shader_parameter/radius = 1.0
+shader_parameter/alpha = 1.0
+shader_parameter/crop = 1.0
+shader_parameter/crop_color = Vector4(0, 0, 0, 1)
+
+[node name="Camera2D" type="Camera2D" groups=["Player"]]
+material = SubResource("ShaderMaterial_08r7g")
+zoom = Vector2(3, 3)

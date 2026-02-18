@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://lcx2nkydbfic"]
+
+[ext_resource type="Texture2D" uid="uid://cuwaweqo0hhnt" path="res://Resources/TowerBase.png" id="1_7uvq8"]
+[ext_resource type="Script" uid="uid://qx7kpvie6lrh" path="res://Scripts/Cannon_Tower.gd" id="2_fvo12"]
+[ext_resource type="Texture2D" uid="uid://ex5xk45do23h" path="res://Resources/Cannon1.png" id="3_g2sq3"]
+[ext_resource type="AudioStream" uid="uid://frlsndne5wpe" path="res://Resources/Audio/explosion4.ogg" id="4_shddy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lmqn3"]
+radius = 3.0
+
+[node name="Cannon Tower" type="Sprite2D" groups=["Towers"]]
+position = Vector2(0, -2)
+texture = ExtResource("1_7uvq8")
+region_rect = Rect2(227, 1, 10, 13)
+script = ExtResource("2_fvo12")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_lmqn3")
+
+[node name="Cannon" type="Sprite2D" parent="."]
+position = Vector2(0, 2)
+rotation = -1.5708
+texture = ExtResource("3_g2sq3")
+
+[node name="Scan Timer" type="Timer" parent="."]
+autostart = true
+
+[node name="Reload Timer" type="Timer" parent="."]
+autostart = true
+
+[node name="FiringNoise" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_shddy")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="timeout" from="Scan Timer" to="." method="_on_scan_timer_timeout"]
+[connection signal="timeout" from="Reload Timer" to="." method="_on_reload_timer_timeout"]

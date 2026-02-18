@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://ixcrifogg26k"]
+
+[ext_resource type="Script" uid="uid://c7uv6ffqu87x2" path="res://Scripts/enemy_cannon.gd" id="2_ovafv"]
+[ext_resource type="AudioStream" uid="uid://dqoltw8c55vie" path="res://Resources/Audio/hit5.ogg" id="3_fo5hh"]
+
+[node name="EnemyCannon" type="Sprite2D" groups=["Player"]]
+position = Vector2(26, 0)
+scale = Vector2(0.3, 0.3)
+region_enabled = true
+region_rect = Rect2(88, 422, 29, 16)
+script = ExtResource("2_ovafv")
+
+[node name="ReloadTimer" type="Timer" parent="."]
+wait_time = 0.1
+
+[node name="Firing Noise" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_fo5hh")
+volume_db = -1.0
+
+[connection signal="timeout" from="ReloadTimer" to="." method="_on_reload_timer_timeout" flags=18]

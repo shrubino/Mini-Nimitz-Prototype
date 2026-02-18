@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://dyy36gb64jiun"]
+
+[ext_resource type="Texture2D" uid="uid://df1o42dhqp048" path="res://Resources/shipsMiscellaneous_sheet.png" id="1_kc8kg"]
+[ext_resource type="Script" uid="uid://cvpqnjp47yjw5" path="res://Scripts/PlaneCannon.gd" id="2_m7pp5"]
+
+[node name="PlaneCannon" type="Sprite2D" groups=["Player"]]
+position = Vector2(26, 0)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_kc8kg")
+region_enabled = true
+region_rect = Rect2(88, 422, 29, 16)
+script = ExtResource("2_m7pp5")
+
+[node name="ReloadTimer" type="Timer" parent="."]
+wait_time = 0.1
+
+[connection signal="timeout" from="ReloadTimer" to="." method="_on_reload_timer_timeout" flags=18]

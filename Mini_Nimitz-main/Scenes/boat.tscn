@@ -1,0 +1,165 @@
+[gd_scene load_steps=25 format=3 uid="uid://wijgrqe3r8p2"]
+
+[ext_resource type="Script" uid="uid://bkppyhxbvrf4b" path="res://Scripts/Boat.gd" id="1_l3o6r"]
+[ext_resource type="Shader" uid="uid://15w4qd3gr4i1" path="res://Scripts/boat.gdshader" id="2_emnw1"]
+[ext_resource type="FontFile" uid="uid://muc5sh2ef871" path="res://Resources/Micro_Chat.ttf" id="2_ni0vk"]
+[ext_resource type="Texture2D" uid="uid://dnr6052jlyvug" path="res://Resources/Carrier1.png" id="2_obdse"]
+[ext_resource type="Shader" uid="uid://d2eq83fewyusc" path="res://Scripts/TestShader.gdshader" id="2_su6y3"]
+[ext_resource type="Script" uid="uid://2kthnr4qdfia" path="res://Scripts/ScoreLabel.gd" id="3_ldbbj"]
+[ext_resource type="Texture2D" uid="uid://dgsi4utfal8x8" path="res://Resources/Nauticus.png" id="4_a5y3r"]
+[ext_resource type="PackedScene" uid="uid://cauk6fbsm3nih" path="res://Scenes/UI Card.tscn" id="4_w3bql"]
+[ext_resource type="Shader" uid="uid://cp5hx0umhspye" path="res://Scripts/UI CardS.gdshader" id="5_htpxq"]
+[ext_resource type="Shader" uid="uid://dfca2eoic3gjc" path="res://Scripts/UI CardA.gdshader" id="5_nyg75"]
+[ext_resource type="Shader" uid="uid://crv2wqwbpgq5f" path="res://Scripts/UI CardD.gdshader" id="6_2o2jv"]
+[ext_resource type="Shader" uid="uid://cn2ehkxaiwwho" path="res://Scenes/Shaders/CAMERA_LENS.gdshader" id="11_4mipr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8n0kx"]
+shader = ExtResource("2_su6y3")
+shader_parameter/removed_segments = 0.725
+shader_parameter/ring_color = Vector4(0.09, 0.61, 0.26, 1)
+shader_parameter/bg_color = Vector4(0, 0, 0, 1)
+shader_parameter/bg_line_color = Vector4(0.5, 0.5, 0.5, 1)
+shader_parameter/empty_cell_color = Vector4(0.25, 0.25, 0.25, 1)
+shader_parameter/antialias = false
+shader_parameter/pixelFactor = 7.589
+shader_parameter/radius = 0.7
+shader_parameter/line_width = 0.21
+shader_parameter/bg_width = 0.28
+shader_parameter/start_angle = 0.0
+shader_parameter/segment_spacing = 0.15
+shader_parameter/segment_angle = 0.0
+shader_parameter/segment_count = 3
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_kd1iq"]
+
+[sub_resource type="Theme" id="Theme_rvfsc"]
+default_font = ExtResource("2_ni0vk")
+/font_sizes/Font = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_yl3rs"]
+font_size = 24
+
+[sub_resource type="Theme" id="Theme_du0lj"]
+default_font = ExtResource("2_ni0vk")
+
+[sub_resource type="LabelSettings" id="LabelSettings_0aopu"]
+font_size = 24
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y7wf8"]
+shader = ExtResource("5_nyg75")
+shader_parameter/cooldown_progress = 0.0
+shader_parameter/use_transparency = true
+shader_parameter/transparency_alpha = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7jakx"]
+shader = ExtResource("5_htpxq")
+shader_parameter/cooldown_progress = 0.0
+shader_parameter/use_transparency = false
+shader_parameter/transparency_alpha = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dervu"]
+shader = ExtResource("6_2o2jv")
+shader_parameter/cooldown_progress = 0.0
+shader_parameter/use_transparency = true
+shader_parameter/transparency_alpha = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gbjce"]
+shader = ExtResource("2_emnw1")
+shader_parameter/is_enabled = 0.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qg8oj"]
+radius = 9.0
+height = 72.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_08r7g"]
+shader = ExtResource("11_4mipr")
+shader_parameter/aspect = 1.0
+shader_parameter/distortion = 1.0
+shader_parameter/radius = 1.0
+shader_parameter/alpha = 1.0
+shader_parameter/crop = 1.0
+shader_parameter/crop_color = Vector4(0, 0, 0, 1)
+
+[node name="Node2D" type="CharacterBody2D" groups=["Player"]]
+script = ExtResource("1_l3o6r")
+
+[node name="HealthCircle" type="TextureRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_8n0kx")
+offset_left = 16.0
+offset_top = -48.0
+offset_right = 56.0
+offset_bottom = -8.0
+texture = SubResource("CanvasTexture_kd1iq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = -0.12
+anchor_top = -0.158
+anchor_right = 0.128
+anchor_bottom = 0.052
+offset_left = 2290.48
+offset_top = 225.768
+offset_right = 1998.09
+offset_bottom = 60.608
+theme = SubResource("Theme_rvfsc")
+text = "Score"
+label_settings = SubResource("LabelSettings_yl3rs")
+
+[node name="Label2" type="Label" parent="CanvasLayer"]
+offset_left = 2012.0
+offset_top = 75.0
+offset_right = 2240.0
+offset_bottom = 143.0
+theme = SubResource("Theme_du0lj")
+text = "000000"
+label_settings = SubResource("LabelSettings_0aopu")
+script = ExtResource("3_ldbbj")
+
+[node name="Card1" parent="CanvasLayer" instance=ExtResource("4_w3bql")]
+material = SubResource("ShaderMaterial_y7wf8")
+position = Vector2(80, 1216)
+label_text = "A"
+
+[node name="Card2" parent="CanvasLayer" instance=ExtResource("4_w3bql")]
+material = SubResource("ShaderMaterial_7jakx")
+position = Vector2(216, 1216)
+label_text = "S"
+
+[node name="Card3" parent="CanvasLayer" instance=ExtResource("4_w3bql")]
+material = SubResource("ShaderMaterial_dervu")
+position = Vector2(352, 1216)
+label_text = "D"
+
+[node name="Sprite2D" type="Sprite2D" parent="." groups=["Player"]]
+material = SubResource("ShaderMaterial_gbjce")
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_obdse")
+region_rect = Rect2(408, 1, 66, 112)
+
+[node name="Area2D" type="Area2D" parent="."]
+visible = false
+modulate = Color(0.847059, 0.847059, 0, 0.952941)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" groups=["Player"]]
+position = Vector2(0, -2)
+rotation = -1.5708
+shape = SubResource("CapsuleShape2D_qg8oj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Player"]]
+visible = false
+position = Vector2(0, -2)
+rotation = -1.5708
+shape = SubResource("CapsuleShape2D_qg8oj")
+
+[node name="Camera2D" type="Camera2D" parent="." groups=["Player"]]
+material = SubResource("ShaderMaterial_08r7g")
+zoom = Vector2(3, 3)
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+texture = ExtResource("4_a5y3r")

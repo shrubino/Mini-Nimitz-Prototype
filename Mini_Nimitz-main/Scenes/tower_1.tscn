@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://bo6rr52msjd8f"]
+
+[ext_resource type="Texture2D" uid="uid://dgcb0pn74p4lb" path="res://Resources/MasterTileset1.0.png" id="1_n2goy"]
+[ext_resource type="Script" uid="uid://de32uyclacmr2" path="res://Scripts/tower_1.gd" id="2_bfyev"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lmqn3"]
+radius = 6.0
+
+[node name="Tower1" type="Sprite2D" groups=["Towers"]]
+texture = ExtResource("1_n2goy")
+region_enabled = true
+region_rect = Rect2(227, 1, 10, 13)
+script = ExtResource("2_bfyev")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_lmqn3")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://tntng1q3j7th"]
+
+[ext_resource type="Texture2D" uid="uid://df1o42dhqp048" path="res://Resources/shipsMiscellaneous_sheet.png" id="1_boj32"]
+[ext_resource type="Script" uid="uid://cl1xjmb8kay4w" path="res://Scripts/Cannon.gd" id="2_aubdf"]
+[ext_resource type="AudioStream" uid="uid://dqoltw8c55vie" path="res://Resources/Audio/hit5.ogg" id="3_cv0ht"]
+
+[node name="Cannon" type="Sprite2D" groups=["Player"]]
+position = Vector2(26, 0)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_boj32")
+region_enabled = true
+region_rect = Rect2(88, 422, 29, 16)
+script = ExtResource("2_aubdf")
+
+[node name="ReloadTimer" type="Timer" parent="."]
+wait_time = 0.1
+
+[node name="Firing Noise" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_cv0ht")
+volume_db = -1.0
+attenuation = 6.06286
+
+[connection signal="timeout" from="ReloadTimer" to="." method="_on_reload_timer_timeout"]

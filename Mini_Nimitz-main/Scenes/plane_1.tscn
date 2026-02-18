@@ -1,0 +1,53 @@
+[gd_scene load_steps=8 format=3 uid="uid://d1j3hn67k24fp"]
+
+[ext_resource type="Script" uid="uid://bmk75hfp423bc" path="res://Scripts/plane_1.gd" id="1_st8wd"]
+[ext_resource type="Texture2D" uid="uid://chg8xgoyt14ww" path="res://Resources/Plane1.png" id="2_mi1di"]
+[ext_resource type="PackedScene" uid="uid://tntng1q3j7th" path="res://Scenes/cannon.tscn" id="3_mh3ux"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ambv"]
+atlas = ExtResource("2_mi1di")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_my6ul"]
+atlas = ExtResource("2_mi1di")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cpduy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ambv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_my6ul")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w5alp"]
+radius = 3.0
+height = 12.0
+
+[node name="Plane1" type="CharacterBody2D"]
+script = ExtResource("1_st8wd")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+rotation = 1.5708
+sprite_frames = SubResource("SpriteFrames_cpduy")
+speed_scale = 2.0
+
+[node name="Cannon" parent="." instance=ExtResource("3_mh3ux")]
+position = Vector2(1, 0)
+region_rect = Rect2(477, 243, 0, 0)
+
+[node name="PatrolTimer" type="Timer" parent="."]
+wait_time = 15.0
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(1, 0)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_w5alp")

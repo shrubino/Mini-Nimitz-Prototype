@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://gvs58gxgw1se"]
+
+[ext_resource type="Script" uid="uid://cwsq8kaj1nl2p" path="res://Scripts/Tower_Shell.gd" id="1_kji51"]
+[ext_resource type="Texture2D" uid="uid://df1o42dhqp048" path="res://Resources/shipsMiscellaneous_sheet.png" id="2_s02yg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gdtwp"]
+radius = 4.0
+
+[node name="Tower Shell" type="Area2D"]
+scale = Vector2(0.5, 0.5)
+input_pickable = false
+priority = 1
+script = ExtResource("1_kji51")
+bulletspeed = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_gdtwp")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(-2.98023e-08, -1.19209e-07)
+scale = Vector2(0.4, 0.4)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.75, 0.7)
+texture = ExtResource("2_s02yg")
+region_enabled = true
+region_rect = Rect2(120, 29, 10, 10)
+
+[connection signal="area_shape_entered" from="." to="." method="_on_area_shape_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://bsfpm04hudpxj"]
+
+[ext_resource type="Script" uid="uid://b4jldcr805fi0" path="res://Scripts/Enemy1.gd" id="1_p8kcu"]
+[ext_resource type="Texture2D" uid="uid://cj7nfog2e0cj1" path="res://Resources/EnemyInterceptor.png" id="2_y5nph"]
+[ext_resource type="PackedScene" uid="uid://ixcrifogg26k" path="res://Scenes/enemy_cannon.tscn" id="3_4bifd"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n5hjc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_y5nph")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hs31x"]
+radius = 3.0
+height = 12.0
+
+[node name="Enemy" type="CharacterBody2D"]
+script = ExtResource("1_p8kcu")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+rotation = 1.5708
+sprite_frames = SubResource("SpriteFrames_n5hjc")
+speed_scale = 2.0
+
+[node name="PatrolTimer" type="Timer" parent="."]
+wait_time = 15.0
+
+[node name="EnemyCannon" parent="." instance=ExtResource("3_4bifd")]
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_hs31x")

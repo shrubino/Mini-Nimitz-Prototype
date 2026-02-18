@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://cvgkmw21nbrs3"]
+
+[ext_resource type="Texture2D" uid="uid://df1o42dhqp048" path="res://Resources/shipsMiscellaneous_sheet.png" id="1_s2qyr"]
+[ext_resource type="Script" uid="uid://clsi87oresoqj" path="res://Scripts/bullet.gd" id="2_vihef"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gdtwp"]
+radius = 4.0
+
+[node name="Bullet" type="Area2D"]
+scale = Vector2(0.5, 0.5)
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("2_vihef")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_gdtwp")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(-2.98023e-08, -1.19209e-07)
+scale = Vector2(0.4, 0.4)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-1.19209e-07, 1.19209e-07)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("1_s2qyr")
+region_enabled = true
+region_rect = Rect2(120, 29, 10, 10)
+
+[connection signal="area_shape_entered" from="." to="." method="_on_area_shape_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

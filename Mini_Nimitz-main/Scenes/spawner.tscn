@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://ckbh8pcyisy0p"]
+
+[ext_resource type="Script" uid="uid://cvt245t7u8y0m" path="res://Scripts/Spawner.gd" id="1_lrags"]
+[ext_resource type="Texture2D" uid="uid://dgcb0pn74p4lb" path="res://Resources/MasterTileset1.0.png" id="2_yetlb"]
+
+[node name="Spawner" type="Node2D"]
+script = ExtResource("1_lrags")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_yetlb")
+region_enabled = true
+region_rect = Rect2(208, 0, 16, 16)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 10.0
